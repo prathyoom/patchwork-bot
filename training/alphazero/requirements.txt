@@ -1,0 +1,5 @@
+# Native Apple-silicon training stack; kept separate from the Python 3.9 engine.
+numpy==2.2.6
+gymnasium==1.2.2
+torch==2.11.0
+mlx==0.32.2

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "patchwork-alphazero-run-config-v1",
+  "title": "Patchwork AlphaZero run configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "stage",
+    "seed_partition",
+    "market_order",
+    "backend",
+    "workers",
+    "threads_per_worker",
+    "batch_size",
+    "simulations",
+    "max_hours",
+    "working_set_target_gb",
+    "replay_cache_gb"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "stage": {"enum": ["bootstrap", "self_play", "training", "development", "promotion", "benchmark"]},
+    "seed_partition": {"enum": ["training", "development", "promotion", "profile_only"]},
+    "market_order": {"enum": ["seeded_shuffled", "standard_order_stratum"]},
+    "backend": {"enum": ["cpu", "mps", "mlx"]},
+    "workers": {"type": "integer", "enum": [1, 2, 4, 6, 8]},
+    "threads_per_worker": {"const": 1},
+    "batch_size": {"type": "integer", "enum": [64, 128, 256]},
+    "simulations": {"type": "integer", "minimum": 1},
+    "max_hours": {"type": "number", "exclusiveMinimum": 0, "maximum": 6},
+    "working_set_target_gb": {"type": "number", "exclusiveMinimum": 0, "maximum": 32},
+    "replay_cache_gb": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+    "move_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "opponents": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  }
+}
